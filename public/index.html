@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tabu Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <header class="glass-panel">
+    <h1>TABU ONLINE</h1>
+    <div id="userInfo" class="user-info" style="display:none;">
+      <span id="userLabel"></span>
+      <button id="leaveBtn" class="icon-btn" onclick="window.location.reload()">Exit</button>
+    </div>
+  </header>
+
+  <div id="joinScreen" class="container fade-in">
+    <div class="glass-card center-card">
+      <h2>Welcome Player</h2>
+      <div class="form-group">
+        <input type="text" id="joinName" placeholder="Your Name" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <select id="joinTeam">
+          <option value="red">🔴 Red Team</option>
+          <option value="blue">🔵 Blue Team</option>
+        </select>
+      </div>
+      <button id="joinBtn" class="primary-btn full-width">Join Game</button>
+    </div>
+  </div>
+
+  <div id="gameScreen" class="container fade-in" style="display:none;">
+
+    <div id="winnerOverlay" class="overlay hidden">
+      <div class="winner-card">
+        <h1 id="winnerText">RED WINS!</h1>
+        <button id="resetGameBtn" class="primary-btn">Play Again</button>
+      </div>
+    </div>
+
+    <div class="game-grid">
+
+      <div class="panel glass-panel">
+        <h3>Game Control</h3>
+
+        <div class="setting-item">
+          <label>Category</label>
+          <div class="input-group">
+            <select id="categorySelect" style="width: 100px; font-size:0.8rem;">
+              <option value="genel">Genel Kültür</option>
+              <option value="kvp">Kurtlar Vadisi</option>
+            </select>
+            <button id="saveCategoryBtn" class="mini-btn">Set</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <label>Duration (sec)</label>
+          <div class="input-group">
+            <input type="number" id="durationInput" value="60">
+            <button id="saveDurationBtn" class="mini-btn">Set</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <label>Target Score</label>
+          <div class="input-group">
+            <input type="number" id="targetScoreInput" value="20">
+            <button id="saveTargetBtn" class="mini-btn">Set</button>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="scoreboard">
+          <div class="score-box red-team">
+            <span class="score-label">RED</span>
+            <span class="score-val" id="scoreRed">0</span>
+          </div>
+          <div class="score-box blue-team">
+            <span class="score-label">BLUE</span>
+            <span class="score-val" id="scoreBlue">0</span>
+          </div>
+        </div>
+
+        <div class="turn-control">
+          <p id="activeTeamLabel">Active: Red</p>
+          <div class="toggle-row">
+            <button id="setRedActive" class="toggle-btn red">Red Turn</button>
+            <button id="setBlueActive" class="toggle-btn blue">Blue Turn</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel main-panel">
+        <div class="timer-wrapper">
+          <div id="roundTimer" class="timer-text">00</div>
+          <span class="timer-sub">seconds</span>
+        </div>
+
+        <button id="startRoundBtn" class="start-btn pulse-anim">START ROUND</button>
+
+        <div id="cardArea" class="card-wrapper hidden">
+          <div class="game-card">
+            <div class="card-header">
+              <h2 id="cardMain">WORD</h2>
+            </div>
+            <ul id="cardTaboos" class="taboo-list">
+            </ul>
+          </div>
+
+          <div class="game-actions">
+            <button id="btnCorrect" class="action-btn correct">
+              <span>✅</span> Correct
+            </button>
+            <button id="btnTaboo" class="action-btn taboo">
+              <span>🚫</span> Taboo
+            </button>
+            <button id="btnPass" class="action-btn pass">
+              <span>⏭</span> Pass (<span id="passCountLabel">0</span>/3)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel glass-panel players-panel">
+        <h3>Players</h3>
+        <ul id="playersList" class="player-list"></ul>
+      </div>
+
+    </div>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+      <title>Tabu Online</title>
+      <link rel="stylesheet" href="style.css">
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+
+      <div class="bg-blob blob-1"></div>
+      <div class="bg-blob blob-2"></div>
+
+      <header class="glass-panel">
+        <h1>TABU ONLINE</h1>
+        <div id="userInfo" class="user-info" style="display:none;">
+          <span id="userLabel"></span>
+          <button id="leaveBtn" class="icon-btn" onclick="window.location.reload()">Exit</button>
+        </div>
+      </header>
+
+      <div id="joinScreen" class="container fade-in">
+        <div class="glass-card center-card">
+          <h2>Welcome Player</h2>
+          <div class="form-group">
+            <input type="text" id="joinName" placeholder="Your Name" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <select id="joinTeam">
+              <option value="red">🔴 Red Team</option>
+              <option value="blue">🔵 Blue Team</option>
+            </select>
+          </div>
+          <button id="joinBtn" class="primary-btn full-width">Join Game</button>
+        </div>
+      </div>
+
+      <div id="gameScreen" class="container fade-in" style="display:none;">
+
+        <div id="winnerOverlay" class="overlay hidden">
+          <div class="winner-card">
+            <h1 id="winnerText">RED WINS!</h1>
+            <button id="resetGameBtn" class="primary-btn">Play Again</button>
+          </div>
+        </div>
+
+        <div class="game-grid">
+
+          <div class="panel glass-panel">
+            <h3>Game Control</h3>
+
+            <div class="setting-item">
+              <label>Duration (sec)</label>
+              <div class="input-group">
+                <input type="number" id="durationInput" value="60">
+                <button id="saveDurationBtn" class="mini-btn">Set</button>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <label>Target Score</label>
+              <div class="input-group">
+                <input type="number" id="targetScoreInput" value="20">
+                <button id="saveTargetBtn" class="mini-btn">Set</button>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="scoreboard">
+              <div class="score-box red-team">
+                <span class="score-label">RED</span>
+                <span class="score-val" id="scoreRed">0</span>
+              </div>
+              <div class="score-box blue-team">
+                <span class="score-label">BLUE</span>
+                <span class="score-val" id="scoreBlue">0</span>
+              </div>
+            </div>
+
+            <div class="turn-control">
+              <p id="activeTeamLabel">Active: Red</p>
+              <div class="toggle-row">
+                <button id="setRedActive" class="toggle-btn red">Red Turn</button>
+                <button id="setBlueActive" class="toggle-btn blue">Blue Turn</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel main-panel">
+            <div class="timer-wrapper">
+              <div id="roundTimer" class="timer-text">00</div>
+              <span class="timer-sub">seconds</span>
+            </div>
+
+            <button id="startRoundBtn" class="start-btn pulse-anim">START ROUND</button>
+
+            <div id="cardArea" class="card-wrapper hidden">
+              <div class="game-card">
+                <div class="card-header">
+                  <h2 id="cardMain">WORD</h2>
+                </div>
+                <ul id="cardTaboos" class="taboo-list">
+                </ul>
+              </div>
+
+              <div class="game-actions">
+                <button id="btnCorrect" class="action-btn correct">
+                  <span>✅</span> Correct
+                </button>
+                <button id="btnTaboo" class="action-btn taboo">
+                  <span>🚫</span> Taboo
+                </button>
+                <button id="btnPass" class="action-btn pass">
+                  <span>⏭</span> Pass (<span id="passCountLabel">0</span>/3)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel glass-panel players-panel">
+            <h3>Players</h3>
+            <ul id="playersList" class="player-list"></ul>
+          </div>
+
+        </div>
+      </div>
+
+      <script src="/socket.io/socket.io.js"></script>
+      <script src="client.js"></script>
+    </body>
+
+    </html>
